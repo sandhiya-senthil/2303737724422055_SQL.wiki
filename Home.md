@@ -3,7 +3,7 @@
     name VARCHAR(30),
     cgpa DECIMAL(3,2)
 );
-![Screenshot (112)](https://github.com/user-attachments/assets/dbe063dd-18c2-4728-8066-85da59880261)
+![Screenshot (216)](https://github.com/user-attachments/assets/340a8410-9d9a-4559-961c-25669f0acafd)
 
 2)ALTER TABLE student ADD department VARCHAR(5);
 ![Screenshot (182)](https://github.com/user-attachments/assets/f3b6d436-6914-4521-9884-a6d9821a4cfb)
@@ -157,5 +157,202 @@ WHERE name LIKE '__A%';
 
 35)SELECT * FROM student
 WHERE name LIKE 'O % a';
+![Screenshot (217)](https://github.com/user-attachments/assets/de31c902-9dfa-433d-a628-3f0918b393e4)
 
+36)SELECT department,COUNT(r_no) AS count 
+FROM student
+GROUP BY department 
+HAVING COUNT(r_no)>1;
+![Screenshot (218)](https://github.com/user-attachments/assets/f04ae719-15c6-43ea-8c3f-03a36394557a)
+
+37)SELECT department,COUNT(r_no) AS count 
+FROM student
+GROUP BY department 
+HAVING COUNT(r_no)>1
+ORDER BY department;
+![Screenshot (219)](https://github.com/user-attachments/assets/8db0cdeb-c25c-4f4d-8d7c-2e2231d133f5)
+
+38)SELECT department,COUNT(r_no) AS count
+FROM student 
+GROUP BY department 
+HAVING COUNT(r_no)>1
+ORDER BY COUNT(r_no) DESC
+![Screenshot (220)](https://github.com/user-attachments/assets/d9c2436c-aefc-4e57-8c81-18250fe26932)
+
+39)SELECT department,COUNT(r_no) AS count
+FROM student 
+WHERE age>19
+GROUP BY department 
+HAVING COUNT(r_no)>1
+ORDER BY COUNT(r_no) DESC;
+![Screenshot (221)](https://github.com/user-attachments/assets/a99a2dc6-90c8-410f-b43c-ff8be2dcc717)
+
+40)CHECK age=18
+WHERE name='Akshaya';
+![Screenshot (222)](https://github.com/user-attachments/assets/767815d5-25b8-4fec-b836-bbf19510e829)
+
+
+41)CREATE TABLE branch (
+branch_id INT PRIMARY KEY,
+br_name VARCHAR(30) NOT NULL,
+adrs VARCHAR(200) );
+![Screenshot (223)](https://github.com/user-attachments/assets/62fe186e-7a67-4b3c-b6a0-c5476fc40543)
+
+42)CREATE TABLE students (
+r_no INT PRIMARY KEY,
+name VARCHAR(30),
+department VARCHAR(5),
+age INT,
+branch_id INT,
+CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch(branch_id));
+![Screenshot (224)](https://github.com/user-attachments/assets/53ed8586-71c2-4493-a21c-9f05f79d8e00)
+
+43)ALTER TABLE employee
+DROP FOREIGN KEY FK_branchId;
+
+44)SHOW INDEX FROM student;
+![Screenshot (225)](https://github.com/user-attachments/assets/4c48c041-8178-44d4-8bf8-3e11fc25992d)
+
+45)CREATE INDEX name_index ON student (name);
+![Screenshot (226)](https://github.com/user-attachments/assets/5771c977-ef78-4e15-b92a-be81f54717d5)
+
+46)ALTER TABLE student 
+DROP INDEX name_index;
+![Screenshot (227)](https://github.com/user-attachments/assets/1b4c628b-45c5-42b1-a46e-61945dd97e5b)
+
+47)ALTER TABLE student 
+ADD INDEX(name);
+![Screenshot (228)](https://github.com/user-attachments/assets/01ffd2d4-7899-4867-9ee3-d2caf568ee39)
+
+48)drop table student;
+![Screenshot (229)](https://github.com/user-attachments/assets/dd3abe9d-cfcb-4dd7-9fcd-4c2fd51869e7)
+
+49)CREATE TABLE student (
+r_no INT PRIMARY KEY,
+name VARCHAR(30),
+department VARCHAR(5),
+age INT,
+branch_id INT,
+CONSTRAINT FK_branchId FOREIGN KEY(branch_id) REFERENCES branch(branch_id));
+
+50)INSERT INTO branch VALUES(1,"Chennai","16 ABC Road");
+INSERT INTO branch VALUES(2,"Coimbatore","120 15th Block");
+INSERT INTO branch VALUES(3,"Mumbai","25 XYZ Road");
+INSERT INTO branch VALUES(4,"Hydrabad","32 10th Street");
+
+51)INSERT INTO Students VALUES(1,'Aarthi','ECE',1000000,2);
+INSERT INTO Students VALUES(2,'dhivya','CSE',2500000,2);
+INSERT INTO Students VALUES(3,'prema','AIDS',2000000,1);
+INSERT INTO Students VALUES(4,'dharsha','AIDS',1300000,2);
+INSERT INTO Students VALUES(5,'kavya','CSBS',2000000,3);
+INSERT INTO Students VALUES(6,'vidhu','CSE',3000000,1);
+INSERT INTO Students VALUES(7,'Abdul','CSBS',2000000,1);
+INSERT INTO Students VALUES(8,'Ramya','IT',1000000,2);
+INSERT INTO Students VALUES(9,'naveena','CSBS',8000000,3);
+INSERT INTO Students VALUES(10,'Arvind','CSE',2800000,3);
+INSERT INTO Students VALUES(11,'Akil','IT',1000000,1);
+INSERT INTO Students VALUES(12,'abi','ECE',2200000,1);
+INSERT INTO Students VALUES(13,'shalini','IT',2100000,2);
+INSERT INTO Students VALUES(14,'Vidya','ECE',2200000,NULL);
+INSERT INTO Students VALUES(15,'nisha','IT',2100000,NULL);
+![Screenshot (230)](https://github.com/user-attachments/assets/822aa3f8-2d95-4666-bc94-f06e894773bb)
+
+52)SELECT * FROM students
+Limit 5;
+![Screenshot (232)](https://github.com/user-attachments/assets/a5d524f4-c3be-4410-b9e5-e2f90b8087ae)
+
+53)SELECT * FROM Branch;
+![Screenshot (233)](https://github.com/user-attachments/assets/8dd945af-2943-4138-8929-1ffe90938d70)
+
+54)SELECT students.r_no, students.name, students.department,branch.br_name
+FROM students
+INNER JOIN branch
+ON students.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (234)](https://github.com/user-attachments/assets/17334f8a-61b2-4668-b1ae-6e7aa07d5a3c)
+
+55)SELECT students.r_no,students.name,students.department,branch.br_name
+FROM students,branch
+WHERE students.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (235)](https://github.com/user-attachments/assets/1c5c4122-44d9-41f3-997c-adf3143d0a4b)
+
+56)SELECT s.r_no,s.name,s.department,b.br_name
+FROM students AS s
+INNER JOIN branch AS b
+ON s.branch_id=b.branch_id
+ORDER BY s.r_no;
+![Screenshot (236)](https://github.com/user-attachments/assets/d2bb641d-b84d-492d-a019-8bfb98e4640e)
+
+57)SELECT students.r_no, students.name, students.departmenr,branch.br_name
+FROM students 
+RIGHT JOIN branch
+ON students.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (237)](https://github.com/user-attachments/assets/48563082-6df3-4883-ad9d-b4ed87ad09af)
+
+58)SELECT students.r_no, students.name, students.department,branch.br_name
+FROM students 
+LEFT JOIN branch
+ON students.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (238)](https://github.com/user-attachments/assets/a5ca25a0-79d7-4d32-a4bd-aee78e3f3190)
+![Screenshot (239)](https://github.com/user-attachments/assets/082c4b29-df86-4adf-afb3-2e3f69996871)
+
+59)SELECT students.r_no, students.name, students.department,branch.br_name
+FROM students 
+CROSS JOIN branch;
+![Screenshot (240)](https://github.com/user-attachments/assets/c5b622ad-bf43-44b5-aef6-205958ba8f63)
+![Screenshot (241)](https://github.com/user-attachments/assets/6eca169d-78dc-4969-8b56-bc316f17ed45)
+![Screenshot (242)](https://github.com/user-attachments/assets/c2d3b4a0-8e84-46c0-af07-fb31226b6680)
+![Screenshot (243)](https://github.com/user-attachments/assets/cb1c6f89-87cf-4672-860d-aa886e9edd5c)
+![Screenshot (244)](https://github.com/user-attachments/assets/f351a906-ffc0-4d96-ae89-46ebd8cf8abb)
+![Screenshot (245)](https://github.com/user-attachments/assets/192b4dd7-6ec7-45d9-a3af-d5885739d6b0)
+![Screenshot (246)](https://github.com/user-attachments/assets/0dfc65e9-5123-4bee-b0f5-7cb513c2ca98)
+![Screenshot (247)](https://github.com/user-attachments/assets/701dc4af-0c8b-47ff-b702-3268fe39ad52)
+![Screenshot (248)](https://github.com/user-attachments/assets/b5c75041-3aad-4b3f-b7d4-235b380bf921)
+
+60)SELECT * FROM branch
+UNION 
+SELECT * FROM students;
+![Screenshot (249)](https://github.com/user-attachments/assets/49340b10-b068-42b8-ac3b-fecb60f70fa8)
+
+61)SELECT * FROM branch
+UNION ALL
+SELECT * FROM students;
+
+62) SELECT branch_id,br_name
+FROM branch
+WHERE EXISTS 
+( SELECT * FROM students
+WHERE department="ECE" AND branch.branch_id = students.branch_id)
+![Screenshot (251)](https://github.com/user-attachments/assets/e5d98c2a-e398-424f-beb7-752bbc2e97af)
+
+63)SELECT * FROM students 
+WHERE branch_id <> ALL ( SELECT branch_id FROM branch
+WHERE br_name IN ("Chennai","Mumbai"));
+![Screenshot (252)](https://github.com/user-attachments/assets/4727be2f-fb56-4d92-9fce-927e9ecbe798)
+
+64)CREATE VIEW stud
+AS
+SELECT students.r_no,students.name,students.department,branch.br_name
+FROM students
+INNER JOIN branch
+ON students.branch_id=branch.branch_id
+ORDER BY r_no;
+![Screenshot (253)](https://github.com/user-attachments/assets/b56dba28-b66f-4290-9166-c7f5eca74084)
+
+65)SELECT * FROM stud;
+![Screenshot (254)](https://github.com/user-attachments/assets/35bb9d8d-8f46-45e9-b93a-5238332a7450)
+
+66)DROP VIEW stud;
+![Screenshot (255)](https://github.com/user-attachments/assets/31712d69-e4d6-4212-8d0f-85528ea31554)
+
+67)CREATE OR REPLACE VIEW stud
+AS 
+SELECT students.r_no,students.name,students.department,branch.br_name
+FROM students
+INNER JOIN branch
+ON students.branch_id=branch.branch_id;
+![Screenshot (256)](https://github.com/user-attachments/assets/e420f1f2-b84b-47e1-9f9d-6fe6bf329fcd)
 
